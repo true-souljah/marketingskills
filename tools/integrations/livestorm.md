@@ -1,5 +1,7 @@
 # Livestorm
 
+> **◆ Verified Partner integration.** Livestorm sponsors Marketing Skills. This integration is disclosed and vetted for fit; it does **not** change what any skill recommends. It's listed here alongside the neutral options for the same job — use it when it's the right fit, not because it's a partner. See [Verified Partners](../REGISTRY.md#verified-partners).
+
 Video engagement platform for webinars, virtual events, and online meetings with built-in analytics and integrations.
 
 ## Capabilities
@@ -7,7 +9,7 @@ Video engagement platform for webinars, virtual events, and online meetings with
 | Integration | Available | Notes |
 |-------------|-----------|-------|
 | API | ✓ | Events, Sessions, People, Recordings, Webhooks |
-| MCP | ✓ | Official remote server at `mcp.livestorm.co` ([docs](https://developers.livestorm.co/docs/model-context-protocol-mcp)), checked 2026-10-27 |
+| MCP | ✓ | Official remote server at `mcp.livestorm.co` ([docs](https://developers.livestorm.co/docs/model-context-protocol-mcp)), checked 2026-10-27. In Claude or ChatGPT, add Livestorm from the connectors directory and sign in ([setup](https://livestorm.co/integrations/livestorm-mcp)) |
 | CLI | ✓ | [livestorm.js](../clis/livestorm.js) |
 | SDK | - | REST API with JSON:API format |
 
@@ -223,8 +225,8 @@ Headers:
   "data": {
     "type": "webhooks",
     "attributes": {
-      "target_url": "https://example.com/webhook",
-      "event_name": "attendance"
+      "url": "https://example.com/webhook",
+      "event": "people.attended"
     }
   }
 }
@@ -287,9 +289,10 @@ Livestorm follows the JSON:API specification:
 - `last_name` - Last name
 
 ### Webhook Events
-- `attendance` - Triggered on session attendance
-- `registration` - Triggered on new registration
-- `unregistration` - Triggered on unregistration
+- `event.created`, `event.published` - Event lifecycle
+- `session.created`, `session.started`, `session.ended` - Session lifecycle
+- `people.registered`, `people.attended`, `people.not_attended`, `people.watched_replay` - Registrant activity
+- `job.ended`
 
 ## When to Use
 
@@ -308,11 +311,13 @@ Livestorm follows the JSON:API specification:
 - Plan accordingly for high-volume operations
 - Use webhooks instead of polling to conserve quota
 
+## Prompt Library
+
+Livestorm publishes [26 ready-to-use prompts](https://livestorm.co/prompt-library) that run on your own webinar data through the MCP, from planning a session to reporting on it. Connect the MCP first, then try one.
+
 ## Relevant Skills
 
-- webinar-marketing
-- event-marketing
-- lead-generation
+- events
+- emails
+- co-marketing
 - content-strategy
-- lifecycle-marketing
-- customer-engagement
